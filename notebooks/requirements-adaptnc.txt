@@ -96,7 +96,7 @@ nbformat==5.10.4
 nest-asyncio==1.6.0
 networkx==3.6.1
 nodeenv==1.10.0
-notebook==7.5.3
+notebook==7.6.3
 notebook-shim==0.2.4
 numpy==2.4.1
 nvidia-cublas-cu12==12.8.4.1 ; platform_machine == 'x86_64' and sys_platform == 'linux'
