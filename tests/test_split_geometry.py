@@ -89,7 +89,10 @@ def test_grid_kde_uses_effective_sample_size():
     kde = KDE()
     kde.fit(X, 0.9, sample_weight=weights)
     n_eff = weights.sum() ** 2 / np.dot(weights, weights)
-    assert kde.kde.bandwidth == pytest.approx(n_eff ** -0.2)
+    assert kde.bandwidth == pytest.approx(n_eff ** -0.2)
+    assert kde.kde.bandwidth == kde.bandwidth
+    kde.fit(X, 0.9)
+    assert kde.bandwidth == pytest.approx(len(X) ** -0.2)
 
 
 def test_shared_monte_carlo_hdr():

@@ -30,6 +30,7 @@ class KDE(DensityEstimator):
     def __init__(
         self, bandwidth="scott", kernel="gaussian", grid_size=100, bw_factor=1.0
     ):
+        self._bandwidth_rule = bandwidth
         self.bandwidth = bandwidth
         self.kernel = kernel
         self.kde = None
@@ -48,13 +49,14 @@ class KDE(DensityEstimator):
         n_samples = X.shape[0]
         if sample_weight is not None:
             n_samples = _effective_sample_size(sample_weight)
-        bandwidth = self.bandwidth
+        bandwidth = self._bandwidth_rule
         if bandwidth == "scott":
             bandwidth = self.bw_factor * n_samples ** (-1 / (X.shape[1] + 4))
         elif bandwidth == "silverman":
             bandwidth = self.bw_factor * (n_samples * (X.shape[1] + 2) / 4) ** (
                 -1 / (X.shape[1] + 4)
             )
+        self.bandwidth = bandwidth
         self.kde = KernelDensity(bandwidth=bandwidth, kernel=self.kernel)
         self.kde.fit(X, sample_weight=sample_weight)
         self.iqr = np.quantile(X, 0.75, axis=0) - np.quantile(X, 0.25, axis=0)
