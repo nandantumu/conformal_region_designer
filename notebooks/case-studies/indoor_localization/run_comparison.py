@@ -334,8 +334,8 @@ def main():
 
     summary = {
         **common,
-        "adaptnc_final_coverage": float(adaptnc["coverage"][-1]),
-        "adaptnc_noreplay_final_coverage": float(adaptnc_nr["coverage"][-1]),
+        **adaptnc_result_summary("adaptnc", adaptnc),
+        **adaptnc_result_summary("adaptnc_noreplay", adaptnc_nr),
         "dtaci_final_coverage": float(dtaci["coverage"][-1]),
         "splitcp_final_coverage": float(splitcp["coverage"][-1]),
         "shapecp_final_coverage": float(shapecp["coverage"][-1]),
@@ -343,49 +343,17 @@ def main():
         **online_baseline_summary("saocp", saocp),
         **scalar_result_summary("dtaci", dtaci),
         **additional_baseline_summary(adaptnc_uniform, aci_experts),
-        "adaptnc_final_threshold": float(adaptnc["thresholds"][-1]),
-        "adaptnc_noreplay_final_threshold": float(adaptnc_nr["thresholds"][-1]),
         "dtaci_final_threshold": float(dtaci["thresholds"][-1]),
         "splitcp_threshold": float(splitcp["threshold"]),
         "shapecp_threshold": float(shapecp["threshold"]),
-        "adaptnc_mean_volume": float(
-            np.nanmean(adaptnc["volumes"][~np.isinf(adaptnc["volumes"])])
-        ),
-        "adaptnc_noreplay_mean_volume": float(
-            np.nanmean(adaptnc_nr["volumes"][~np.isinf(adaptnc_nr["volumes"])])
-        ),
         "dtaci_mean_volume": float(
             np.nanmean(dtaci["volumes"][~np.isinf(dtaci["volumes"])])
         ),
         "splitcp_volume": float(splitcp["volumes"][0]),
         "shapecp_volume": float(shapecp["volumes"][0]),
-        "adaptnc_runtime": float(adaptnc["runtime"]),
-        "adaptnc_noreplay_runtime": float(adaptnc_nr["runtime"]),
         "dtaci_runtime": float(dtaci["runtime"]),
         "splitcp_runtime": float(splitcp["runtime"]),
         "shapecp_runtime": float(shapecp["runtime"]),
-        "adaptnc_observe_total_time": float(adaptnc["observe_total_time"]),
-        "adaptnc_observe_mean_ms": float(adaptnc["observe_mean_ms"]),
-        "adaptnc_volume_total_time": float(adaptnc["volume_total_time"]),
-        "adaptnc_volume_mean_ms": float(adaptnc["volume_mean_ms"]),
-        "adaptnc_coverage_eval_time": float(adaptnc["coverage_eval_time"]),
-        "adaptnc_coverage_eval_mean_ms": float(adaptnc["coverage_eval_mean_ms"]),
-        "adaptnc_fast_path_time": float(adaptnc["fast_path_time"]),
-        "adaptnc_slow_path_time": float(adaptnc["slow_path_time"]),
-        "adaptnc_fast_path_mean_ms": float(adaptnc["fast_path_mean_ms"]),
-        "adaptnc_slow_path_mean_ms": float(adaptnc["slow_path_mean_ms"]),
-        "adaptnc_noreplay_observe_total_time": float(adaptnc_nr["observe_total_time"]),
-        "adaptnc_noreplay_observe_mean_ms": float(adaptnc_nr["observe_mean_ms"]),
-        "adaptnc_noreplay_volume_total_time": float(adaptnc_nr["volume_total_time"]),
-        "adaptnc_noreplay_volume_mean_ms": float(adaptnc_nr["volume_mean_ms"]),
-        "adaptnc_noreplay_coverage_eval_time": float(adaptnc_nr["coverage_eval_time"]),
-        "adaptnc_noreplay_coverage_eval_mean_ms": float(
-            adaptnc_nr["coverage_eval_mean_ms"]
-        ),
-        "adaptnc_noreplay_fast_path_time": float(adaptnc_nr["fast_path_time"]),
-        "adaptnc_noreplay_slow_path_time": float(adaptnc_nr["slow_path_time"]),
-        "adaptnc_noreplay_fast_path_mean_ms": float(adaptnc_nr["fast_path_mean_ms"]),
-        "adaptnc_noreplay_slow_path_mean_ms": float(adaptnc_nr["slow_path_mean_ms"]),
     }
     save_json(output_dir / "summary.json", summary)
 

@@ -1672,7 +1672,14 @@ def ensure_adaptnc_result(
         score_memory_rho=score_memory_rho,
     ):
         print(f"  AdaptNC loaded from {path.name}.")
-        return cached
+        # In-memory results have the same schema on fresh and cached runs.
+        return {
+            **{
+                key: value for key, value in cached.items()
+                if key not in common_payload and key != "method_params"
+            },
+            "params": _method_params(cached),
+        }
 
     result = run_adaptnc(
         X_stream,

@@ -521,10 +521,8 @@ def main():
             key: common_payload[key]
             for key in ("common_run_manifest", "common_run_signature")
         },
-        "adaptnc_final_coverage": float(adaptnc_results["coverage"][-1]),
-        "adaptnc_noreplay_final_coverage": float(
-            adaptnc_noreplay_results["coverage"][-1]
-        ),
+        **adaptnc_result_summary("adaptnc", adaptnc_results),
+        **adaptnc_result_summary("adaptnc_noreplay", adaptnc_noreplay_results),
         "dtaci_final_coverage": float(dtaci_results["coverage"][-1]),
         "splitcp_final_coverage": float(splitcp_results["coverage"][-1]),
         "shapecp_final_coverage": float(shapecp_results["coverage"][-1]),
@@ -532,69 +530,17 @@ def main():
         **online_baseline_summary("saocp", saocp_results),
         **scalar_result_summary("dtaci", dtaci_results),
         **additional_baseline_summary(adaptnc_uniform_results, aci_experts),
-        "adaptnc_final_threshold": float(adaptnc_results["thresholds"][-1]),
-        "adaptnc_noreplay_final_threshold": float(
-            adaptnc_noreplay_results["thresholds"][-1]
-        ),
         "dtaci_final_threshold": float(dtaci_results["thresholds"][-1]),
         "splitcp_threshold": float(splitcp_results["threshold"]),
         "shapecp_threshold": float(shapecp_results["threshold"]),
-        "adaptnc_mean_volume": float(
-            np.nanmean(
-                adaptnc_results["volumes"][~np.isinf(adaptnc_results["volumes"])]
-            )
-        ),
-        "adaptnc_noreplay_mean_volume": float(
-            np.nanmean(
-                adaptnc_noreplay_results["volumes"][
-                    ~np.isinf(adaptnc_noreplay_results["volumes"])
-                ]
-            )
-        ),
         "dtaci_mean_volume": float(
             np.nanmean(dtaci_results["volumes"][~np.isinf(dtaci_results["volumes"])])
         ),
         "splitcp_volume": float(np.pi * splitcp_results["threshold"] ** 2),
         "shapecp_volume": float(shapecp_results["volumes"][0]),
-        "adaptnc_runtime": float(adaptnc_results["runtime"]),
-        "adaptnc_noreplay_runtime": float(adaptnc_noreplay_results["runtime"]),
         "dtaci_runtime": float(dtaci_results["runtime"]),
         "splitcp_runtime": float(splitcp_results["runtime"]),
         "shapecp_runtime": float(shapecp_results["runtime"]),
-        "adaptnc_observe_total_time": float(adaptnc_results["observe_total_time"]),
-        "adaptnc_observe_mean_ms": float(adaptnc_results["observe_mean_ms"]),
-        "adaptnc_volume_total_time": float(adaptnc_results["volume_total_time"]),
-        "adaptnc_volume_mean_ms": float(adaptnc_results["volume_mean_ms"]),
-        "adaptnc_coverage_eval_time": float(adaptnc_results["coverage_eval_time"]),
-        "adaptnc_coverage_eval_mean_ms": float(
-            adaptnc_results["coverage_eval_mean_ms"]
-        ),
-        "adaptnc_fast_path_time": float(adaptnc_results["fast_path_time"]),
-        "adaptnc_slow_path_time": float(adaptnc_results["slow_path_time"]),
-        "adaptnc_fast_path_mean_ms": float(adaptnc_results["fast_path_mean_ms"]),
-        "adaptnc_slow_path_mean_ms": float(adaptnc_results["slow_path_mean_ms"]),
-        "adaptnc_noreplay_observe_total_time": float(
-            adaptnc_noreplay_results["observe_total_time"]
-        ),
-        "adaptnc_noreplay_observe_mean_ms": float(
-            adaptnc_noreplay_results["observe_mean_ms"]
-        ),
-        "adaptnc_noreplay_volume_total_time": float(
-            adaptnc_noreplay_results["volume_total_time"]
-        ),
-        "adaptnc_noreplay_volume_mean_ms": float(
-            adaptnc_noreplay_results["volume_mean_ms"]
-        ),
-        "adaptnc_noreplay_coverage_eval_time": float(
-            adaptnc_noreplay_results["coverage_eval_time"]
-        ),
-        "adaptnc_noreplay_coverage_eval_mean_ms": float(
-            adaptnc_noreplay_results["coverage_eval_mean_ms"]
-        ),
-        "adaptnc_inf_thresholds": int(np.isinf(adaptnc_results["thresholds"]).sum()),
-        "adaptnc_noreplay_inf_thresholds": int(
-            np.isinf(adaptnc_noreplay_results["thresholds"]).sum()
-        ),
         "dtaci_inf_thresholds": int(np.isinf(dtaci_results["thresholds"]).sum()),
         "splitcp_inf_thresholds": int(np.isinf(splitcp_results["thresholds"]).sum()),
         "shapecp_inf_thresholds": int(np.isinf(shapecp_results["thresholds"]).sum()),

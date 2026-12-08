@@ -350,8 +350,8 @@ def run_single_seed(
 
     summary = {
         **common,
-        "adaptnc_final_coverage": float(adaptnc["coverage"][-1]),
-        "adaptnc_noreplay_final_coverage": float(adaptnc_nr["coverage"][-1]),
+        **adaptnc_result_summary("adaptnc", adaptnc),
+        **adaptnc_result_summary("adaptnc_noreplay", adaptnc_nr),
         "dtaci_final_coverage": float(dtaci["coverage"][-1]),
         "splitcp_final_coverage": float(splitcp["coverage"][-1]),
         "shapecp_final_coverage": float(shapecp["coverage"][-1]),
@@ -359,132 +359,20 @@ def run_single_seed(
         **online_baseline_summary("saocp", saocp),
         **scalar_result_summary("dtaci", dtaci),
         **additional_baseline_summary(adaptnc_uniform, aci_experts),
-        "adaptnc_final_threshold": float(adaptnc["thresholds"][-1]),
-        "adaptnc_noreplay_final_threshold": float(adaptnc_nr["thresholds"][-1]),
         "dtaci_final_threshold": float(dtaci["thresholds"][-1]),
         "splitcp_threshold": float(splitcp["threshold"]),
         "shapecp_threshold": float(shapecp["threshold"]),
-        "adaptnc_mean_volume": float(
-            np.nanmean(adaptnc["volumes"][~np.isinf(adaptnc["volumes"])])
-        ),
-        "adaptnc_noreplay_mean_volume": float(
-            np.nanmean(adaptnc_nr["volumes"][~np.isinf(adaptnc_nr["volumes"])])
-        ),
         "dtaci_mean_volume": float(
             np.nanmean(dtaci["volumes"][~np.isinf(dtaci["volumes"])])
         ),
         "splitcp_volume": float(splitcp["volumes"][0]),
         "shapecp_volume": float(shapecp["volumes"][0]),
-        "adaptnc_runtime": float(adaptnc["runtime"]),
-        "adaptnc_noreplay_runtime": float(adaptnc_nr["runtime"]),
         "dtaci_runtime": float(dtaci["runtime"]),
         "dtaci_step_mean_ms": float(dtaci["step_mean_ms"]),
         "splitcp_runtime": float(splitcp["runtime"]),
         "splitcp_step_mean_ms": float(splitcp["step_mean_ms"]),
         "shapecp_runtime": float(shapecp["runtime"]),
         "shapecp_step_mean_ms": float(shapecp["step_mean_ms"]),
-        "adaptnc_observe_total_time": float(adaptnc["observe_total_time"]),
-        "adaptnc_observe_mean_ms": float(adaptnc["observe_mean_ms"]),
-        "adaptnc_volume_total_time": float(adaptnc["volume_total_time"]),
-        "adaptnc_volume_mean_ms": float(adaptnc["volume_mean_ms"]),
-        "adaptnc_coverage_eval_time": float(adaptnc["coverage_eval_time"]),
-        "adaptnc_coverage_eval_mean_ms": float(adaptnc["coverage_eval_mean_ms"]),
-        "adaptnc_fast_path_time": float(adaptnc["fast_path_time"]),
-        "adaptnc_slow_path_time": float(adaptnc["slow_path_time"]),
-        "adaptnc_fast_path_count": int(adaptnc["fast_path_count"]),
-        "adaptnc_slow_path_count": int(adaptnc["slow_path_count"]),
-        "adaptnc_fast_path_mean_ms": float(adaptnc["fast_path_mean_ms"]),
-        "adaptnc_slow_path_mean_ms": float(adaptnc["slow_path_mean_ms"]),
-        "adaptnc_slow_refit_mean_ms": float(adaptnc["slow_refit_mean_ms"]),
-        "adaptnc_slow_dtaci_update_mean_ms": float(
-            adaptnc["slow_dtaci_update_mean_ms"]
-        ),
-        "adaptnc_slow_shape_adjust_mean_ms": float(
-            adaptnc["slow_shape_adjust_mean_ms"]
-        ),
-        "adaptnc_mean_refit_input_points": float(adaptnc["mean_refit_input_points"]),
-        "adaptnc_mean_dtaci_update_points": float(adaptnc["mean_dtaci_update_points"]),
-        "adaptnc_mean_replay_calibration_points": float(
-            adaptnc["mean_replay_calibration_points"]
-        ),
-        "adaptnc_mean_dtaci_score_history_length": float(
-            adaptnc["mean_dtaci_score_history_length"]
-        ),
-        "adaptnc_mean_region_density_points": float(
-            adaptnc["mean_region_density_points"]
-        ),
-        "adaptnc_mean_region_cluster_count": float(
-            adaptnc["mean_region_cluster_count"]
-        ),
-        "adaptnc_mean_region_shape_count": float(adaptnc["mean_region_shape_count"]),
-        "adaptnc_region_kde_fit_time": float(adaptnc["region_kde_fit_time"]),
-        "adaptnc_region_kde_resample_time": float(adaptnc["region_kde_resample_time"]),
-        "adaptnc_region_kde_evaluate_time": float(adaptnc["region_kde_evaluate_time"]),
-        "adaptnc_region_kde_threshold_time": float(
-            adaptnc["region_kde_threshold_time"]
-        ),
-        "adaptnc_region_kde_filter_time": float(adaptnc["region_kde_filter_time"]),
-        "adaptnc_region_shape_fit_time": float(adaptnc["region_shape_fit_time"]),
-        "adaptnc_noreplay_observe_total_time": float(adaptnc_nr["observe_total_time"]),
-        "adaptnc_noreplay_observe_mean_ms": float(adaptnc_nr["observe_mean_ms"]),
-        "adaptnc_noreplay_volume_total_time": float(adaptnc_nr["volume_total_time"]),
-        "adaptnc_noreplay_volume_mean_ms": float(adaptnc_nr["volume_mean_ms"]),
-        "adaptnc_noreplay_coverage_eval_time": float(adaptnc_nr["coverage_eval_time"]),
-        "adaptnc_noreplay_coverage_eval_mean_ms": float(
-            adaptnc_nr["coverage_eval_mean_ms"]
-        ),
-        "adaptnc_noreplay_fast_path_time": float(adaptnc_nr["fast_path_time"]),
-        "adaptnc_noreplay_slow_path_time": float(adaptnc_nr["slow_path_time"]),
-        "adaptnc_noreplay_fast_path_count": int(adaptnc_nr["fast_path_count"]),
-        "adaptnc_noreplay_slow_path_count": int(adaptnc_nr["slow_path_count"]),
-        "adaptnc_noreplay_fast_path_mean_ms": float(adaptnc_nr["fast_path_mean_ms"]),
-        "adaptnc_noreplay_slow_path_mean_ms": float(adaptnc_nr["slow_path_mean_ms"]),
-        "adaptnc_noreplay_slow_refit_mean_ms": float(adaptnc_nr["slow_refit_mean_ms"]),
-        "adaptnc_noreplay_slow_dtaci_update_mean_ms": float(
-            adaptnc_nr["slow_dtaci_update_mean_ms"]
-        ),
-        "adaptnc_noreplay_slow_shape_adjust_mean_ms": float(
-            adaptnc_nr["slow_shape_adjust_mean_ms"]
-        ),
-        "adaptnc_noreplay_mean_refit_input_points": float(
-            adaptnc_nr["mean_refit_input_points"]
-        ),
-        "adaptnc_noreplay_mean_dtaci_update_points": float(
-            adaptnc_nr["mean_dtaci_update_points"]
-        ),
-        "adaptnc_noreplay_mean_replay_calibration_points": float(
-            adaptnc_nr["mean_replay_calibration_points"]
-        ),
-        "adaptnc_noreplay_mean_dtaci_score_history_length": float(
-            adaptnc_nr["mean_dtaci_score_history_length"]
-        ),
-        "adaptnc_noreplay_mean_region_density_points": float(
-            adaptnc_nr["mean_region_density_points"]
-        ),
-        "adaptnc_noreplay_mean_region_cluster_count": float(
-            adaptnc_nr["mean_region_cluster_count"]
-        ),
-        "adaptnc_noreplay_mean_region_shape_count": float(
-            adaptnc_nr["mean_region_shape_count"]
-        ),
-        "adaptnc_noreplay_region_kde_fit_time": float(
-            adaptnc_nr["region_kde_fit_time"]
-        ),
-        "adaptnc_noreplay_region_kde_resample_time": float(
-            adaptnc_nr["region_kde_resample_time"]
-        ),
-        "adaptnc_noreplay_region_kde_evaluate_time": float(
-            adaptnc_nr["region_kde_evaluate_time"]
-        ),
-        "adaptnc_noreplay_region_kde_threshold_time": float(
-            adaptnc_nr["region_kde_threshold_time"]
-        ),
-        "adaptnc_noreplay_region_kde_filter_time": float(
-            adaptnc_nr["region_kde_filter_time"]
-        ),
-        "adaptnc_noreplay_region_shape_fit_time": float(
-            adaptnc_nr["region_shape_fit_time"]
-        ),
         "dtaci_score_eval_mean_ms": float(dtaci["score_eval_mean_ms"]),
         "dtaci_beta_compute_mean_ms": float(dtaci["beta_compute_mean_ms"]),
         "dtaci_expert_update_mean_ms": float(dtaci["expert_update_mean_ms"]),

@@ -312,3 +312,34 @@ def test_shapecp_checks_membership_after_calibration():
     )
     np.testing.assert_allclose(result["threshold"], 1.0, atol=1e-8)
     np.testing.assert_array_equal(result["covered"], [True, False])
+
+
+def test_adaptnc_cache_round_trip_preserves_summary_fields(tmp_path, monkeypatch):
+    rng = np.random.default_rng(7)
+    inputs = np.zeros((4, 1))
+    residuals = rng.normal(size=(4, 2))
+    calibration = list(zip(np.zeros((20, 1)), rng.normal(size=(20, 2))))
+    kwargs = dict(
+        path=tmp_path / "adaptnc_results.json",
+        common_payload={"seed": 7, "delta": 0.9, "common_run_signature": "fixture"},
+        X_stream=inputs,
+        residuals=residuals,
+        calibration_data=calibration,
+        delta=0.9,
+        window_size=5,
+        update_period=8,
+        replay=True,
+    )
+    fresh = comparison.ensure_adaptnc_result(**kwargs)
+
+    def unexpected_refit(*args, **kwargs):
+        raise AssertionError("Compatible saved results must be reused")
+
+    monkeypatch.setattr(comparison, "run_adaptnc", unexpected_refit)
+    cached = comparison.ensure_adaptnc_result(**kwargs)
+    assert cached.keys() == fresh.keys()
+    assert cached["params"] == fresh["params"]
+    summary = comparison.adaptnc_result_summary("adaptnc", fresh)
+    assert "adaptnc_seed" not in summary
+    assert all(f"adaptnc_{key}" in summary for key in comparison.STANDARD_SUMMARY_SUFFIXES)
+    assert comparison.adaptnc_result_summary("adaptnc", cached) == summary
