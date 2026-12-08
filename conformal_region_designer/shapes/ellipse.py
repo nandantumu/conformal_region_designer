@@ -2,7 +2,6 @@ import math
 import time
 
 import cma
-import gurobipy as gp
 from matplotlib import axis
 import matplotlib.pyplot as plt
 import numpy as np
@@ -116,11 +115,11 @@ def objective_func_cma_es_ellipse_arbitrary_dim_multi_ellipse(x, *args):
         Q = np.matmul(x_temp.T, x_temp)
 
         if np.linalg.matrix_rank(Q) != Q.shape[0]:  ## Q not full rank
-            return np.NaN
+            return np.nan
         if not (
             np.allclose(Q, Q.T, rtol=1e-05, atol=1e-08)
         ):  ## Q not symmetric (should not be possible for this to happen given how Q is constructed)
-            return np.NaN
+            return np.nan
         Q_matrices.append(Q)
 
     D_cp = computeCPEllipseMatrixManyEllipse(
