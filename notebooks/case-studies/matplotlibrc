@@ -1,0 +1,12 @@
+mathtext.fontset : cm
+font.family : NewComputerModern10, DejaVu Serif
+font.size : 11
+font.weight : medium
+figure.titleweight : medium
+figure.titlesize : x-large
+axes.titleweight : medium
+axes.titlesize : 12
+legend.fontsize : 11
+figure.dpi : 300
+pdf.fonttype : 42
+ps.fonttype : 42
