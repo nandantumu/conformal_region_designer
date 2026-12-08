@@ -1,7 +1,7 @@
 import numpy as np
 
 from ..core import ShapeTemplate
-from ..utils import conformalized_quantile
+from ..utils.conformal import conformal_threshold
 
 
 class HyperrectangleTemplate(ShapeTemplate):
@@ -14,7 +14,9 @@ class HyperrectangleTemplate(ShapeTemplate):
         """Create a hyperrectangle that encompasses all of the points in X"""
         self.min = np.min(Z_cal_one, axis=0)
         self.max = np.max(Z_cal_one, axis=0)
-        self.aspect_ratio = (self.max - self.min) / np.max(self.max - self.min)
+        width = self.max - self.min
+        self.aspect_ratio = np.ones_like(width, dtype=float)
+        np.divide(width, width.max(), out=self.aspect_ratio, where=width > 0)
 
     def score_points(self, X):
         """The score of a point is the distance to the nearest edge of the hyperrectangle"""
@@ -30,17 +32,16 @@ class HyperrectangleTemplate(ShapeTemplate):
         calibration_data -- the data to be used for calibration
         """
         scores = self.score_points(Z_cal_two)
-        inflation = np.quantile(scores, conformalized_quantile(len(scores), delta))
-        self.min -= inflation
-        self.max += inflation
+        self.adjust_shape(conformal_threshold(scores, delta))
         return self.min, self.max
 
     def adjust_shape(self, score_margin):
-        self.min -= score_margin
-        self.max += score_margin
+        margin = score_margin / self.aspect_ratio
+        self.min = self.min - margin
+        self.max = self.max + margin
 
     def volume(self):
-        return np.prod(self.max - self.min)
+        return np.prod(np.maximum(self.max - self.min, 0.0))
 
     def plot(self, ax, offset_coords=None, **kwargs):
         """

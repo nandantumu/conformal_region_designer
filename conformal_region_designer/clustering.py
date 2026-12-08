@@ -26,3 +26,11 @@ class MeanShiftClustering(Clustering):
         for i, cluster in enumerate(clusters):
             clusters[i] = np.array(cluster)
         return clusters
+
+
+class NoClustering(Clustering):
+    def fit(self, X):
+        pass
+
+    def generate_clustered_points(self, X):
+        return [X]

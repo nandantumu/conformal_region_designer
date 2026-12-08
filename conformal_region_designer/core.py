@@ -13,19 +13,20 @@ class DensityEstimator(ABC):
     """This class is an ABC for a density estimator"""
 
     @abstractmethod
-    def fit(self, X):
+    def fit(self, X, delta, *, sample_weight=None):
         """Fit the density estimator to the data
 
         Args:
             X (np.ndarray): Data to fit the density estimator to
+            delta (float): Target coverage.
+            sample_weight: Optional per-observation weights for weighted estimators.
         """
         pass
 
     @abstractmethod
     def generate_points(self, delta) -> np.ndarray:
         """
-        Generate points from the density estimator that have weight at least delta
-        {x: p(x)>delta}
+        Generate points in the high-density region containing mass delta.
         """
         pass
 
@@ -38,7 +39,7 @@ class Clustering(ABC):
         """Fit clusters to data"""
 
     @abstractmethod
-    def generate_clustered_points(self) -> List[np.ndarray]:
+    def generate_clustered_points(self, X) -> List[np.ndarray]:
         """Generate points that are part of a cluster"""
         pass
 
