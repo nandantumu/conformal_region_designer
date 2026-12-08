@@ -70,3 +70,5 @@ python run_comparison.py --T 100 --k-cal 200 --seed 42 --delta 0.90
 ```
 
 After generating the evaluation and selection results, run `python notebooks/case-studies/export_paper.py` from the repository root to build the figures, tables and input manifest. See the [comparison notebook](notebooks/case-studies/comparison_seeds_all.ipynb) for the per-method summaries.
+
+When comparing these runs with earlier AdaptNC results, account for three numerical changes. Split calibration now takes the exact finite-sample order statistic. Shape-CP checks membership against the calibrated hull, which can change its reported coverage. AdaptNC’s first prediction volume includes its initial calibrated threshold, consistent with subsequent rounds.

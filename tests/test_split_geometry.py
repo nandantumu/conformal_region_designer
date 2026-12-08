@@ -62,15 +62,25 @@ def test_timestep_normalization_uses_each_score_column():
     rng = np.random.default_rng(5)
     fit_points = rng.normal(size=(5, 3, 2)) * np.array([1, 2, 12])[None, :, None]
     cal = rng.normal(size=(7, 3, 2)) * 5
-    region = crd.ConformalRegionTimeSeries(3, LegacyEstimator(), NoClustering(), "convexhull", 0.75)
+    region = crd.ConformalRegionTimeSeries(
+        3, LegacyEstimator(), NoClustering(), "convexhull", 0.75
+    )
     region.fit(fit_points, False)
-    scores = np.column_stack([r.calculate_scores(fit_points[:, i]) for i, r in enumerate(region.cregions)])
+    scores = np.column_stack(
+        [r.calculate_scores(fit_points[:, i]) for i, r in enumerate(region.cregions)]
+    )
     constants = 1 / (1e-8 + np.quantile(scores, 0.75, axis=0) - scores.min(axis=0))
     np.testing.assert_allclose(region.time_normalizing_constant, constants)
-    expected_scores = np.column_stack([r.calculate_scores(cal[:, i]) for i, r in enumerate(region.cregions)]) * constants
-    expected_scores = expected_scores.max(axis=1)
+    scores = np.column_stack(
+        [r.calculate_scores(cal[:, i]) for i, r in enumerate(region.cregions)]
+    )
+    expected_scores = (scores * constants).max(axis=1)
     region.conformalize(cal)
-    np.testing.assert_allclose(region.calculate_scores(cal), expected_scores - conformal_threshold(expected_scores, 0.75), atol=1e-8)
+    np.testing.assert_allclose(
+        region.calculate_scores(cal),
+        expected_scores - conformal_threshold(expected_scores, 0.75),
+        atol=1e-8,
+    )
 
 
 def test_hull_extreme_margins():
