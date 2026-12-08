@@ -160,3 +160,10 @@ cython_debug/
 
 .idea/
 notebooks/case-studies/gurobi_key.json
+
+# Reproducible AdaptNC experiment outputs and generated calibration data
+notebooks/case-studies/**/*comparison_results/
+notebooks/case-studies/**/*sensitivity_results/
+notebooks/case-studies/**/*hyperparameter_selection_results/
+notebooks/case-studies/social_navigation/navigation_predictor/training_data.pkl
+/output/paper_update/
