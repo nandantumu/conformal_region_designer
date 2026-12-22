@@ -126,7 +126,7 @@ parso==0.8.5
 pathspec==1.0.4
 patsy==1.0.2
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
-pillow==12.1.0
+pillow==13.0.0
 platformdirs==4.5.1
 plotly==6.5.2
 pluggy==1.6.0
