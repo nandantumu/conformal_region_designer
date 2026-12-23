@@ -140,7 +140,7 @@ pure-eval==0.2.3
 pycparser==3.0 ; implementation_name != 'PyPy'
 pygments==2.19.2
 pyparsing==3.3.2
-pytest==9.0.2
+pytest==9.0.3
 python-dateutil==2.9.0.post0
 python-json-logger==4.0.0
 pywinpty==3.0.2 ; os_name == 'nt'
