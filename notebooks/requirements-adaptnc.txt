@@ -158,7 +158,7 @@ scipy==1.17.0
 scs==3.2.11
 seaborn==0.13.2
 send2trash==2.1.0
-setuptools==80.10.2
+setuptools==84.1.0
 simplejson==3.20.2
 six==1.17.0
 soupsieve==2.8.3
