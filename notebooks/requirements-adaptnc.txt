@@ -15,7 +15,7 @@ beautifulsoup4==4.14.3
 black==23.12.1
 bleach==6.3.0
 casadi==3.7.2
-certifi==2026.1.4
+certifi==2026.10.18
 cffi==2.0.0
 cfgv==3.5.0
 charset-normalizer==3.4.4
